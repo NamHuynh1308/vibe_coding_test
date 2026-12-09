@@ -30,6 +30,24 @@ def quick_sort(arr):
     Example: [3, 6, 1, 8, 2, 9, 2] with pivot 8
         -> sort([3, 6, 1, 2, 2]) + [8] + sort([9])
         -> [1, 2, 2, 3, 6, 8, 9]
+
+    Duplicates:
+        No item is ever dropped or merged. Each item goes into exactly one
+        of the three groups, so the output has the same length as the input
+        and every repeated value appears as many times as it did originally.
+
+        - Copies of the pivot all go into the `equal` group. That group is
+          returned as-is and not sorted again, because its items are already
+          in their final place between the smaller and larger items.
+        - Copies of any other value all go into the same group (`smaller` or
+          `larger`) and are handled the same way in the recursive call.
+
+        Items are appended in the order they are read, so equal items keep
+        their original relative order (the sort is stable).
+
+        Example: [2, 5, 2, 1, 2] with pivot 2
+            -> sort([1]) + [2, 2, 2] + sort([5])
+            -> [1, 2, 2, 2, 5]
     """
     # Base case: 0 or 1 items is already sorted
     if len(arr) <= 1:  # nothing left to split
